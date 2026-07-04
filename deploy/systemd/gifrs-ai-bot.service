@@ -1,0 +1,16 @@
+[Unit]
+Description=GifRS AI Telegram Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/projects/gifrs-ai-bot
+EnvironmentFile=%h/projects/gifrs-ai-bot/.env
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=%h/projects/gifrs-ai-bot/.venv/bin/python -m kaliya
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
